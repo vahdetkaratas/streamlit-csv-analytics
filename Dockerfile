@@ -13,6 +13,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src ./src
 COPY templates ./templates
 COPY .streamlit ./.streamlit
+# Bundled demo CSVs for live demos (Sales / Marketing / Customer — “try without upload”)
+COPY data ./data
 
 EXPOSE 8501
 

@@ -22,6 +22,7 @@ def render_report(
         charts_html=charts_html,
         anomaly_notes=anomaly_notes,
         ai_summary=ai_summary,
+        footer_attribution=config.app_footer_text(),
     )
     if output_path:
         output_path.parent.mkdir(parents=True, exist_ok=True)

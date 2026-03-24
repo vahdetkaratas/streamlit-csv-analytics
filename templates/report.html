@@ -3,28 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Insight Report</title>
+  <title>CSV Insight Report</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #4f46e5;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+    header h1 { margin: 0 0 0.35rem 0; font-size: 1.75rem; letter-spacing: -0.02em; }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    section {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    section h2 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    .chart { margin: 1rem 0; overflow-x: auto; }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { margin: 0.35rem 0; }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer .footer-by {
+      margin: 0 0 0.65rem 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    footer .footer-meta { margin: 0; }
+  </style>
 </head>
 <body>
-  <h1>Insight Report</h1>
+  <header>
+    <h1>CSV Insight Report</h1>
+    <p>Automated profiling, charts, and optional AI executive summary — generated from your dataset.</p>
+  </header>
+
   <section>
     <h2>Dataset summary</h2>
-    <p>Rows: {{ dataset_summary.get('rows', '—') }}, Columns: {{ dataset_summary.get('columns', []) | length }}</p>
+    <p>Rows: <strong>{{ dataset_summary.get('rows', '—') }}</strong> · Columns: <strong>{{ dataset_summary.get('columns', []) | length }}</strong></p>
   </section>
+
   <section>
     <h2>Charts</h2>
     {% for chart in charts_html %}
     <div class="chart">{{ chart }}</div>
     {% endfor %}
   </section>
+
   <section>
     <h2>Anomaly / trend notes</h2>
+    {% if anomaly_notes %}
     <ul>
       {% for note in anomaly_notes %}
       <li>{{ note }}</li>
       {% endfor %}
     </ul>
+    {% else %}
+    <p style="color: var(--muted); margin: 0;">No automated hints for this file.</p>
+    {% endif %}
   </section>
+
   <section>
     <h2>AI executive summary</h2>
     <p>{{ ai_summary.get('summary', '') }}</p>
@@ -32,5 +99,12 @@
     <p><strong>Anomalies:</strong> {{ ai_summary.get('anomalies', '') }}</p>
     <p><strong>Caveats:</strong> {{ ai_summary.get('caveats', '') }}</p>
   </section>
+
+  <footer>
+    {% if footer_attribution %}
+    <p class="footer-by">{{ footer_attribution }}</p>
+    {% endif %}
+    <p class="footer-meta">Insight report · Charts use aggregated views; AI section uses statistics only, not raw row data.</p>
+  </footer>
 </body>
 </html>

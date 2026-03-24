@@ -36,9 +36,9 @@ streamlit run src.app
 
 On Windows, use `copy .env.example .env` instead of `cp`.
 
-Open the app, upload a CSV, click **Generate analysis**, review the on-page preview, then **Download full HTML report** if you want the export.
+Open the app, upload a CSV **or use a bundled Sales / Marketing / Customer sample** (no file needed), click **Generate analysis**, review the on-page preview, then **Download full HTML report** if you want the export. For Docker, include the `data/` folder in the image (see `Dockerfile`) so live demos work.
 
-**Configuration:** Process environment (Docker, systemd, `export`) overrides a local project-root `.env`. See `.env.example` for optional **public demo** settings (`APP_ACCESS_PASSWORD`, `DEMO_MAX_ANALYSIS_RUNS_PER_SESSION`).
+**Configuration:** Process environment (Docker, systemd, `export`) overrides a local project-root `.env`. See `.env.example` for optional **public demo** settings (`APP_ACCESS_PASSWORD`, `DEMO_MAX_ANALYSIS_RUNS_PER_SESSION`), **sidebar GitHub link** (`PROJECT_REPO_URL`), and **footer / attribution** (`APP_FOOTER_TEXT` — shown in the sidebar and on downloaded HTML reports).
 
 ---
 

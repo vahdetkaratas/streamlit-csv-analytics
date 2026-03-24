@@ -15,6 +15,9 @@ import hmac
 import os
 from pathlib import Path
 
+# App metadata (single source for UI; keep in sync with releases / README)
+APP_VERSION = "1.0.0"
+
 # ---------------------------------------------------------------------------
 # Supported column types (for schema detection and chart selection)
 # ---------------------------------------------------------------------------
@@ -122,6 +125,29 @@ def demo_password_matches(candidate: str, stored: str) -> bool:
     if len(a) != len(b):
         return False
     return hmac.compare_digest(a, b)
+
+
+def project_repo_url() -> str | None:
+    """
+    Public GitHub (or other) link for the sidebar. Set PROJECT_REPO_URL in env to override; set to empty to hide.
+    """
+    ensure_env_loaded()
+    raw = os.getenv("PROJECT_REPO_URL")
+    if raw is not None and not str(raw).strip():
+        return None
+    if raw and str(raw).strip():
+        return str(raw).strip()
+    return "https://github.com/vahdetkaratas/streamlit-csv-analytics"
+
+
+def app_footer_text() -> str | None:
+    """
+    Optional attribution line for the Streamlit sidebar and exported HTML report.
+    Example: APP_FOOTER_TEXT=Vahdettin Karataş · vahdetkaratas.com
+    """
+    ensure_env_loaded()
+    t = os.getenv("APP_FOOTER_TEXT", "").strip()
+    return t or None
 
 
 # ---------------------------------------------------------------------------
