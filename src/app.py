@@ -28,7 +28,7 @@ config.ensure_env_loaded()
 
 from src.load import load_csv
 from src.profile import profile_schema, profile_stats
-from src.visualize import get_charts_for_schema, build_chart_html
+from src.visualize import chart_html_pair_for_streamlit_and_report, get_charts_for_schema
 from src.ai_summary import generate_summary
 from src.report import render_report
 
@@ -284,14 +284,16 @@ if run_analysis:
                 schema = profile_schema(df)
                 stats = profile_stats(df, schema)
                 chart_specs = get_charts_for_schema(df, schema)
-                charts_html = [build_chart_html(df, s) for s in chart_specs]
+                _pairs = [chart_html_pair_for_streamlit_and_report(df, s) for s in chart_specs]
+                charts_html = [p[0] for p in _pairs]
+                charts_for_report = [p[1] for p in _pairs]
                 ai_summary = generate_summary(
                     {"schema": schema, "stats": stats},
                     [s.get("title", f"Chart {i}") for i, s in enumerate(chart_specs)],
                 )
                 html = render_report(
                     dataset_summary=schema,
-                    charts_html=charts_html,
+                    charts_html=charts_for_report,
                     anomaly_notes=stats.get("anomaly_hints", []),
                     ai_summary=ai_summary,
                 )

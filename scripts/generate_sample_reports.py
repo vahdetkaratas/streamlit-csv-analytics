@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
 from src import config
 from src.load import load_csv
 from src.profile import profile_schema, profile_stats
-from src.visualize import get_charts_for_schema, build_chart_html
+from src.visualize import chart_html_pair_for_streamlit_and_report, get_charts_for_schema
 from src.ai_summary import generate_summary
 from src.report import render_report
 
@@ -42,7 +42,7 @@ def main() -> None:
         schema = profile_schema(df)
         stats = profile_stats(df, schema)
         chart_specs = get_charts_for_schema(df, schema)
-        charts_html = [build_chart_html(df, s) for s in chart_specs]
+        charts_html = [chart_html_pair_for_streamlit_and_report(df, s)[1] for s in chart_specs]
         chart_titles = [s.get("title", f"Chart {i}") for i, s in enumerate(chart_specs)]
         ai_summary = generate_summary(
             {"schema": schema, "stats": stats},

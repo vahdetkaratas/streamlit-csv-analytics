@@ -23,6 +23,7 @@ def render_report(
         anomaly_notes=anomaly_notes,
         ai_summary=ai_summary,
         footer_attribution=config.app_footer_text(),
+        plotly_cdn_url=config.PLOTLY_CDN_JS,
     )
     if output_path:
         output_path.parent.mkdir(parents=True, exist_ok=True)

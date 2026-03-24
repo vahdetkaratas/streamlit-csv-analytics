@@ -18,6 +18,10 @@ from pathlib import Path
 # App metadata (single source for UI; keep in sync with releases / README)
 APP_VERSION = "1.0.0"
 
+# Plotly.js CDN for standalone HTML reports (fragments use include_plotlyjs=False).
+# Keep roughly aligned with the `plotly` PyPI release you deploy with.
+PLOTLY_CDN_JS = "https://cdn.plot.ly/plotly-3.0.0.min.js"
+
 # ---------------------------------------------------------------------------
 # Supported column types (for schema detection and chart selection)
 # ---------------------------------------------------------------------------

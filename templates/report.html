@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CSV Insight Report</title>
+  <script charset="utf-8" src="{{ plotly_cdn_url }}"></script>
   <style>
     :root {
       --ink: #0f172a;
@@ -42,7 +43,15 @@
       font-size: 1.1rem;
       color: var(--accent);
     }
-    .chart { margin: 1rem 0; overflow-x: auto; }
+    .chart {
+      margin: 1.25rem 0;
+      padding: 0.75rem 0.5rem;
+      overflow-x: auto;
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+    }
+    .chart .plotly-graph-div { min-height: 420px; }
     ul { margin: 0; padding-left: 1.25rem; }
     li { margin: 0.35rem 0; }
     footer {

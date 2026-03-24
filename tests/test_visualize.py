@@ -2,7 +2,11 @@
 
 import pandas as pd
 
-from src.visualize import get_charts_for_schema, build_chart_html
+from src.visualize import (
+    build_chart_html,
+    chart_html_pair_for_streamlit_and_report,
+    get_charts_for_schema,
+)
 from src.profile import profile_schema
 
 
@@ -35,6 +39,16 @@ def test_build_chart_html_returns_embedded_plotly_html():
     assert isinstance(html, str)
     assert "<div" in html
     assert "plotly" in html.lower()
+
+
+def test_chart_pair_report_fragment_skips_cdn_script():
+    df = _sample_df()
+    schema = profile_schema(df)
+    specs = get_charts_for_schema(df, schema)
+    embed, report_frag = chart_html_pair_for_streamlit_and_report(df, specs[0])
+    assert "cdn.plot.ly" in embed or "plotly" in embed.lower()
+    assert 'src="https://cdn.plot.ly' not in report_frag and "src='https://cdn.plot.ly" not in report_frag
+    assert "#4f46e5" in embed or "#4f46e5" in report_frag
 
 
 def test_empty_df_has_no_charts():
