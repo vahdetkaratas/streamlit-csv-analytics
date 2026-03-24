@@ -1,0 +1,19 @@
+# Bind to localhost only — put Nginx on the host in front for HTTPS.
+#
+# Env vars: Compose reads an optional project-root `.env` for *substitution* only (`${VAR:-}`).
+# If `.env` is missing, `docker compose up` still works; pass secrets via the host environment or create `.env`.
+# Values are injected into the container as real environment variables (clearer than mounting `.env` into the image).
+services:
+  app:
+    build: .
+    container_name: ai-data-analysis-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      APP_ACCESS_PASSWORD: ${APP_ACCESS_PASSWORD:-}
+      DEMO_MAX_ANALYSIS_RUNS_PER_SESSION: ${DEMO_MAX_ANALYSIS_RUNS_PER_SESSION:-}
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB:-}
+      MAX_ROWS: ${MAX_ROWS:-}

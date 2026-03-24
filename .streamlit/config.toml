@@ -1,0 +1,8 @@
+# Streamlit — sensible defaults for server / Docker deployments
+[server]
+headless = true
+# Align with app `MAX_FILE_SIZE_MB` (reject oversized uploads before full buffering in Python)
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false

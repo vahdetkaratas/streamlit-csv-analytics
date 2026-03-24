@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insight Report</title>
+</head>
+<body>
+  <h1>Insight Report</h1>
+  <section>
+    <h2>Dataset summary</h2>
+    <p>Rows: {{ dataset_summary.get('rows', '—') }}, Columns: {{ dataset_summary.get('columns', []) | length }}</p>
+  </section>
+  <section>
+    <h2>Charts</h2>
+    {% for chart in charts_html %}
+    <div class="chart">{{ chart }}</div>
+    {% endfor %}
+  </section>
+  <section>
+    <h2>Anomaly / trend notes</h2>
+    <ul>
+      {% for note in anomaly_notes %}
+      <li>{{ note }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section>
+    <h2>AI executive summary</h2>
+    <p>{{ ai_summary.get('summary', '') }}</p>
+    <p><strong>Trends:</strong> {{ ai_summary.get('trends', '') }}</p>
+    <p><strong>Anomalies:</strong> {{ ai_summary.get('anomalies', '') }}</p>
+    <p><strong>Caveats:</strong> {{ ai_summary.get('caveats', '') }}</p>
+  </section>
+</body>
+</html>

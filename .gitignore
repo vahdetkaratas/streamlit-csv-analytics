@@ -1,0 +1,24 @@
+__pycache__/
+.venv/
+venv/
+*.pyc
+.pytest_cache/
+.env
+OPENAI_API_KEY
+artifacts/reports/*.html
+
+# ---------------------------------------------------------------------------
+# Internal planning / roadmap (not for public GitHub — keep only locally)
+# ---------------------------------------------------------------------------
+docs/SCOPE.md
+docs/PROJECT_DECISION_RECORD.md
+docs/IMPLEMENTATION_REFERENCE.md
+docs/README.md
+
+# Optional scratch in docs/_private/ (README below is tracked)
+docs/_private/*
+!docs/_private/README.md
+
+# Optional: do not commit generated sample HTML (regenerate with scripts/generate_sample_reports.py)
+# data/sample_reports/*.html
+docs

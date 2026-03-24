@@ -1,0 +1,7 @@
+pandas
+plotly
+openai
+python-dotenv
+streamlit
+jinja2
+pytest
