@@ -36,9 +36,9 @@ streamlit run src.app
 
 On Windows, use `copy .env.example .env` instead of `cp`.
 
-Open the app, upload a CSV **or use a bundled Sales / Marketing / Customer sample** (no file needed), click **Generate analysis**, review the on-page preview, then **Download full HTML report** if you want the export. For Docker, include the `data/` folder in the image (see `Dockerfile`) so live demos work.
+Open the app, upload a CSV **or use a bundled Sales / Marketing / Customer sample** (no file needed), click **Generate analysis**, review the on-page preview, then **Download full HTML report** if you want the export. Bundled samples need the `data/demo_*` folders present in your project copy.
 
-**Configuration:** Process environment (Docker, systemd, `export`) overrides a local project-root `.env`. See `.env.example` for optional **public demo** settings (`APP_ACCESS_PASSWORD`, `DEMO_MAX_ANALYSIS_RUNS_PER_SESSION`), **sidebar GitHub link** (`PROJECT_REPO_URL`), and **footer / attribution** (`APP_FOOTER_TEXT` — shown in the sidebar and on downloaded HTML reports).
+**Configuration:** Environment variables override missing keys in a project-root `.env` after it is loaded. See `.env.example` for optional app settings (`APP_ACCESS_PASSWORD`, `DEMO_MAX_ANALYSIS_RUNS_PER_SESSION`, `PROJECT_REPO_URL`, `APP_FOOTER_TEXT`, limits, OpenAI).
 
 ---
 
@@ -70,21 +70,13 @@ Python, pandas, Plotly, Streamlit, Jinja2, OpenAI API (optional for local demo H
 
 ---
 
-## Deployment (VPS)
-
-Use **Docker Compose + Nginx + HTTPS** on your VPS. Step-by-step guide: **[docs/DEPLOY.md](docs/DEPLOY.md)** (`Dockerfile`, `docker-compose.yml`).
-
----
-
 ## Project layout (overview)
 
 | Path | Role |
 |------|------|
-| `docs/DEPLOY.md` | VPS deployment (Nginx, SSL, systemd option) |
-| `Dockerfile`, `docker-compose.yml` | Container run |
 | `src/app.py` | Streamlit entrypoint |
 | `src/load.py`, `profile.py`, `visualize.py`, `ai_summary.py`, `report.py` | Pipeline |
 | `src/config.py` | Limits and defaults |
-| `templates/report.html` | HTML report template |
+| `templates/report.html` | HTML report template (**local only** — not in remote repo; see note above) |
 | `data/demo_*` | Sample CSVs |
 | `scripts/generate_sample_reports.py` | Build sample HTML reports |
